@@ -1,11 +1,20 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from "react";
+import { View, StyleSheet } from "react-native";
+import CounterApp from "./CounterApp";
+import ColorChangerApp from "./ColorChangerApp";
 
 export default function App() {
   return (
     <View style={styles.container}>
-      <Text>Ohayo Minna! Watashi Alyssa-des</Text>
-      <StatusBar style="auto" />
+      {/* Top Half: Counter */}
+      <View style={styles.half}>
+        <CounterApp />
+      </View>
+
+      {/* Bottom Half: Color Changer */}
+      <View style={styles.half}>
+        <ColorChangerApp />
+      </View>
     </View>
   );
 }
@@ -13,8 +22,10 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+  },
+  half: {
+    flex: 1, // Divide screen equally
+    borderWidth: 1,
+    borderColor: "#ccc",
   },
 });
