@@ -1,31 +1,29 @@
 import React from "react";
-import { View, StyleSheet } from "react-native";
-import CounterApp from "./CounterApp";
-import ColorChangerApp from "./ColorChangerApp";
+import { SafeAreaView, ScrollView, StyleSheet } from "react-native";
+import Messenger from "./Messenger";
+import CommentBox from "./CommentBox";
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      {/* Top Half: Counter */}
-      <View style={styles.half}>
-        <CounterApp />
-      </View>
+    <SafeAreaView style={styles.container}>
+      <ScrollView contentContainerStyle={styles.scrollContainer}>
+        {/* Messenger Section */}
+        <Messenger />
 
-      {/* Bottom Half: Color Changer */}
-      <View style={styles.half}>
-        <ColorChangerApp />
-      </View>
-    </View>
+        {/* Comment Section */}
+        <CommentBox />
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: "#fff",
   },
-  half: {
-    flex: 1, // Divide screen equally
-    borderWidth: 1,
-    borderColor: "#ccc",
+  scrollContainer: {
+    flexGrow: 1,
+    justifyContent: "space-between",
   },
 });
